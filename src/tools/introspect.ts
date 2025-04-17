@@ -1,6 +1,7 @@
-import { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { type CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { buildClientSchema, getIntrospectionQuery, printSchema } from "graphql";
-import { type Config } from "../config.js";
+import { type IntrospectionQuery } from "graphql";
+import { type Config } from "../config.ts";
 
 export async function introspect(conf: Config): Promise<CallToolResult> {
     const response = await fetch(conf.endpoint, {
@@ -18,7 +19,7 @@ export async function introspect(conf: Config): Promise<CallToolResult> {
 		throw new Error(`GraphQL request failed: ${response.statusText}`);
 	}
 
-	const responseJson = await response.json();
+	const responseJson = await response.json() as unknown as { data: IntrospectionQuery };
 	// Transform to a schema object
 	const schema = buildClientSchema(responseJson.data);
 
