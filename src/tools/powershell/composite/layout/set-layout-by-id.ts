@@ -7,10 +7,10 @@ import { runGenericPowershellCommand } from "../../simple/generic.js";
 export function setLayoutIdPowershellTool(server: McpServer, config: Config) {
     server.tool(
         "layout-set-layout-by-id",
-        "Sets layout Id for an item specified by Id.",
+        "Sets layout for an item specified by Id.",
         {
             itemId: z.string().describe("The Id of the item to set the layout for."),
-            layoutPath: z.string().describe("The path of the layout.").optional().default("master:"),
+            layoutPath: z.string().describe("The path of the layout.").default("master:"),
             layoutId: z.string().describe("The ID of the layout to set for the item."),
             language: z.string().describe("The language of the item to set layout for.").optional(),
             finalLayout: z
