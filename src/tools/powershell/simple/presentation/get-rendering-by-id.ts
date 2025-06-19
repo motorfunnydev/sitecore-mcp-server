@@ -13,7 +13,7 @@ export function getRenderingByIdPowershellTool(server: McpServer, config: Config
             database: z.string().describe("The context database.").optional(),
             dataSource: z.string().describe("The rendering data source filter.").optional(),
             placeholder: z.string().describe("The rendering datasource filter.").optional(),
-            language: z.string().describe("The item language.").optional(),
+            language: z.string().describe("The item language filter.").optional(),
             finalLayout: z.boolean()
                 .describe("Specifies layout holding the rendering definition. If 'true', the final layout is used, otherwise - shared layout.")
                 .optional(),
