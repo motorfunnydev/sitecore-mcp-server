@@ -11,6 +11,7 @@ const renderingId = "{493B3A83-0FA7-4484-8FC9-4680991CF743}";
 const language = "ja-jp";
 const placeHolder = "/test/placeholder";
 const dataSource = "test_datasource";
+const database = "master";
 
 describe("powershell", () => {
     it("presentation-add-rendering-by-id", async () => {
@@ -18,6 +19,7 @@ describe("powershell", () => {
         // Initialize item initial state before test.
         const resetLayoutArgs: Record<string, any> = {
             id: itemId,
+            database,
             finalLayout: "true",
             language,
         };
@@ -26,6 +28,7 @@ describe("powershell", () => {
 
         const addRenderingArgs: Record<string, any> = {
             itemId,
+            database,
             renderingId,
             placeHolder,
             dataSource,
@@ -40,6 +43,7 @@ describe("powershell", () => {
         // Assert
         const getRenderingsArgs: Record<string, any> = {
             itemId,
+            database,
             language,
             finalLayout: "true",
         };
