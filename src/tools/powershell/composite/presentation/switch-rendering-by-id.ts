@@ -12,9 +12,9 @@ export function switchRenderingByIdPowershellTool(server: McpServer, config: Con
         "presentation-switch-rendering-by-id",
         "Switches an existing rendering with an alternate one for the item specified by ID.",
         {
+            itemId: z.string().describe("The ID of the item holding the renderings."),
             oldRenderingId: z. string().describe("The ID of the rendering to switch."),            
             newRenderingId: z.string().describe("The ID of the new rendering."),
-            itemId: z.string().describe("The ID of the item holding the renderings."),
             database: z.string().describe("The context database.").default("master"),
             finalLayout: z
                 .boolean()
@@ -44,7 +44,7 @@ export function switchRenderingByIdPowershellTool(server: McpServer, config: Con
             switchRenderingParameters["FinalLayout"] = getSwitchParameterValue(params.finalLayout);
 
             const command = `
-                $sourceRenderings = ${commandBuilder.buildCommandString('Get-Rendering', getRenderingParameters)} | Where-Object { $_.ItemId -ceq "${params.oldRenderingId}" };
+                $sourceRenderings = ${commandBuilder.buildCommandString('Get-Rendering', getRenderingParameters)} | Where-Object { $_.ItemID -ceq "${params.oldRenderingId}" };
                 $targetRendering = ${commandBuilder.buildCommandString('New-Rendering', newRenderingParameters)}
                 foreach($sourceRendering in $sourceRenderings) {
                     ${commandBuilder.buildCommandString('Switch-Rendering', switchRenderingParameters)}

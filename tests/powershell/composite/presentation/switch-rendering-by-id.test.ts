@@ -7,7 +7,7 @@ await client.connect(transport);
 // /sitecore/layout/Renderings/Sample/Sample Rendering
 const oldRenderingId = "{493B3A83-0FA7-4484-8FC9-4680991CF743}";
 
-// /sitecore/layout/Renderings/Feature/Tests/Expected Rendering
+// /sitecore/layout/Renderings/Feature/Tests/Switch-Rendering/Expected Rendering
 const newRenderingId = "{1C8B443B-E78A-4AE7-AB30-CB0166299877}";
 
 // /sitecore/content/Home/Tests/Presentation/Switch-Rendering-By-Id
