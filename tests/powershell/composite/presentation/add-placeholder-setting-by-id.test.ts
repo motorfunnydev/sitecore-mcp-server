@@ -40,14 +40,14 @@ describe("powershell", () => {
         await callTool(client, "presentation-add-placeholder-setting-by-id", addPlaceholderSettingArgs);
 
         // Assert
-        const args: Record<string, any> = {
+        const getPlaceholderSettingArgs: Record<string, any> = {
             itemId,
             database,
             language,
             finalLayout: "true",
         };
 
-        const result = await callTool(client, "presentation-get-placeholder-setting-by-id", args);
+        const result = await callTool(client, "presentation-get-placeholder-setting-by-id", getPlaceholderSettingArgs);
         
         const json = JSON.parse(result.content[0].text);
         const objectToAssert = json.Obj[0];
