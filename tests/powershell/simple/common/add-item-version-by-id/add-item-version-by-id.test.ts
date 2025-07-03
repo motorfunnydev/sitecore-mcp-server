@@ -7,6 +7,7 @@ await client.connect(transport);
 describe("powershell", () => {
     it("common-add-item-version-by-id", async () => {
         // Arrange
+        // /sitecore/content/Home/Tests/Common/Add-Item-Version-By-Id
         const itemId = "{57AAB557-7193-40DF-BBB4-8DF292776224}";
         const language = "en";
         const targetLanguage = "fr-CA";
